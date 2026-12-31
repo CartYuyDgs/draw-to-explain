@@ -1,0 +1,37 @@
+{
+  "episode": "C01",
+  "title": "0101 是几？",
+  "audience": "计算机初学者",
+  "sources": [
+    "位权展开：0×8 + 1×4 + 0×2 + 1×1 = 5",
+    "参见 01-计算机原理.md C01：四个开关表示 0～15，逐位点亮读数"
+  ],
+  "scenes": [
+    {
+      "id": "c01-bits",
+      "title": "亮是 1，灭是 0",
+      "duration": 20,
+      "nodes": [
+        {"id": "b8", "kind": "bit", "x": 510, "y": 420, "label": "8", "value": "0"},
+        {"id": "b4", "kind": "bit", "x": 790, "y": 420, "label": "4", "value": "1"},
+        {"id": "b2", "kind": "bit", "x": 1070, "y": 420, "label": "2", "value": "0"},
+        {"id": "b1", "kind": "bit", "x": 1350, "y": 420, "label": "1", "value": "1"},
+        {"id": "ans", "kind": "text", "x": 960, "y": 700, "label": "0101 是几？"}
+      ],
+      "events": [
+        {"at": 0, "action": "画出", "targets": ["b8", "b4", "b2", "b1", "ans"], "seconds": 1.5},
+        {"at": 2, "action": "高亮", "target": "b4", "seconds": 2},
+        {"at": 4.5, "action": "高亮", "target": "b1", "seconds": 2},
+        {"at": 10, "action": "停顿", "seconds": 6},
+        {"at": 16, "action": "改值", "target": "ans", "value": "4 + 1 = 5"},
+        {"at": 16.5, "action": "高亮", "target": "b4", "seconds": 2},
+        {"at": 16.5, "action": "高亮", "target": "b1", "seconds": 2}
+      ],
+      "cues": [
+        [0, 4, "四个开关，亮是1，灭是0。"],
+        [7, 10, "0101是几？猜一猜。"],
+        [16, 20, "四加一，等于五。"]
+      ]
+    }
+  ]
+}

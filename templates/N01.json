@@ -1,0 +1,43 @@
+{
+  "episode": "N01",
+  "title": "DNS 为什么不用每次都问？",
+  "audience": "初学者",
+  "sources": [
+    "RFC 1034 §4.3.4、§5.3.3：https://www.rfc-editor.org/rfc/rfc1034",
+    "本例假设本机有缓存能力，第一次本机没有答案，递归解析器已有记录。再次查询相同的 A 记录时缓存仍有效。",
+    "域名与地址均为教学示意，并非真实查询结果。缓存地址不等于缓存网页。"
+  ],
+  "scenes": [{
+    "id":"lookup","title":"DNS 为什么不用每次都问？",
+    "duration":30,
+    "nodes":[
+      {"id":"pc","kind":"computer","x":355,"y":503,"label":"我的电脑","value":"本地没有记录"},
+      {"id":"dns","kind":"server","x":1565,"y":503,"label":"递归解析器","value":"已有地址记录"},
+      {"id":"step","kind":"text","x":960,"y":264,"label":"第一次  /  本地查不到"},
+      {"id":"name","kind":"text","x":960,"y":785,"label":"www.example.com"},
+      {"id":"result","kind":"text","x":960,"y":506,"label":"192.0.2.10"}
+    ],
+    "events":[
+      {"at":0,"action":"画出","targets":["pc","dns","step","name"],"seconds":1.5},
+      {"at":1.6,"action":"高亮","target":"pc","seconds":3.3},
+      {"at":5,"action":"移动","from":"pc","to":"dns","label":"查询 A 记录","seconds":6.8},
+      {"at":11.8,"action":"改值","target":"step","value":"返回示例地址"},
+      {"at":12,"action":"移动","from":"dns","to":"pc","label":"192.0.2.10","seconds":5.9},
+      {"at":18,"action":"改值","target":"pc","value":"本地缓存有效"},
+      {"at":18,"action":"改值","target":"step","value":"先把地址记下来"},
+      {"at":18,"action":"高亮","target":"pc","seconds":4.7},
+      {"at":18,"action":"画出","targets":["result"],"seconds":0.8},
+      {"at":23,"action":"改值","target":"step","value":"第二次  /  直接读缓存"},
+      {"at":23,"action":"改值","target":"dns","value":"没有收到新查询"},
+      {"at":23,"action":"高亮","target":"result","seconds":5},
+      {"at":28,"action":"停顿","seconds":2}
+    ],
+    "cues":[
+      [0.3,4.8,"同一个域名查两次，都得去问吗？"],
+      [5.1,11.65,"第一次，电脑没找到记录，就去问递归解析器。"],
+      [12,17.75,"解析器把这个域名对应的地址发回来。"],
+      [18.1,22.85,"电脑先把这个地址记在本地。"],
+      [23.1,29.65,"再查一次，缓存还有效，直接用就行了。"]
+    ]
+  }]
+}

@@ -1,0 +1,49 @@
+{
+  "episode": "M01",
+  "title": "哪排积木更多？",
+  "audience": "5～7 岁",
+  "sources": [
+    "数量守恒：只改变排列间距，不增不减，块数不变",
+    "参见 06-儿童数学动画.md M01：两排各五块，拉长后仍一一对应"
+  ],
+  "scenes": [
+    {
+      "id": "m01-rows",
+      "title": "积木排成两队",
+      "duration": 20,
+      "nodes": [
+        {"id": "a1", "kind": "block", "x": 560, "y": 400, "label": "1"},
+        {"id": "a2", "kind": "block", "x": 760, "y": 400, "label": "2"},
+        {"id": "a3", "kind": "block", "x": 960, "y": 400, "label": "3"},
+        {"id": "a4", "kind": "block", "x": 1160, "y": 400, "label": "4"},
+        {"id": "a5", "kind": "block", "x": 1360, "y": 400, "label": "5"},
+        {"id": "b1", "kind": "block", "x": 560, "y": 640, "label": "1"},
+        {"id": "b2", "kind": "block", "x": 760, "y": 640, "label": "2"},
+        {"id": "b3", "kind": "block", "x": 960, "y": 640, "label": "3"},
+        {"id": "b4", "kind": "block", "x": 1160, "y": 640, "label": "4"},
+        {"id": "b5", "kind": "block", "x": 1360, "y": 640, "label": "5"},
+        {"id": "ans", "kind": "text", "x": 960, "y": 300, "label": "哪排更多？"}
+      ],
+      "events": [
+        {"at": 0, "action": "画出", "targets": ["a1", "a2", "a3", "a4", "a5", "b1", "b2", "b3", "b4", "b5", "ans"], "seconds": 1.5},
+        {"at": 4, "action": "移动", "target": "b1", "x": 410, "y": 640, "seconds": 2},
+        {"at": 4, "action": "移动", "target": "b2", "x": 710, "y": 640, "seconds": 2},
+        {"at": 4, "action": "移动", "target": "b3", "x": 1010, "y": 640, "seconds": 2},
+        {"at": 4, "action": "移动", "target": "b4", "x": 1310, "y": 640, "seconds": 2},
+        {"at": 4, "action": "移动", "target": "b5", "x": 1610, "y": 640, "seconds": 2},
+        {"at": 9.5, "action": "停顿", "seconds": 6},
+        {"at": 15.5, "action": "改值", "target": "ans", "value": "都是 5 块"},
+        {"at": 16, "action": "高亮", "target": "b1", "seconds": 2},
+        {"at": 16, "action": "高亮", "target": "b2", "seconds": 2},
+        {"at": 16, "action": "高亮", "target": "b3", "seconds": 2},
+        {"at": 16, "action": "高亮", "target": "b4", "seconds": 2},
+        {"at": 16, "action": "高亮", "target": "b5", "seconds": 2}
+      ],
+      "cues": [
+        [0, 4, "两排积木，各有五块。"],
+        [6.5, 9.5, "下面拉长了，更多吗？"],
+        [16, 20, "块数没变，都是五块。"]
+      ]
+    }
+  ]
+}

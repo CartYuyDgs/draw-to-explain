@@ -1,0 +1,37 @@
+{
+  "episode": "H01",
+  "title": "两木成林",
+  "audience": "5～7 岁",
+  "sources": [
+    "现代字形记忆联想：两个木并排记作林；不作字源考证",
+    "参见 07-儿童说文解字.md H01、H09：木像树形，林为两木"
+  ],
+  "scenes": [
+    {
+      "id": "h01-lin",
+      "title": "两个木字，猜一猜",
+      "duration": 20,
+      "nodes": [
+        {"id": "mu1", "kind": "glyph", "x": 620, "y": 460, "label": "木"},
+        {"id": "mu2", "kind": "glyph", "x": 1180, "y": 460, "label": "木"},
+        {"id": "note", "kind": "text", "x": 960, "y": 720, "label": "木，像一棵树"}
+      ],
+      "events": [
+        {"at": 0, "action": "画出", "targets": ["mu1", "mu2", "note"], "seconds": 1.5},
+        {"at": 4.5, "action": "移动", "target": "mu2", "x": 900, "y": 460, "seconds": 2},
+        {"at": 6.5, "action": "改值", "target": "note", "value": "两木并排，猜个字"},
+        {"at": 10, "action": "停顿", "seconds": 6},
+        {"at": 16, "action": "隐藏", "target": "mu1"},
+        {"at": 16, "action": "改值", "target": "mu2", "value": "林"},
+        {"at": 16.2, "action": "移动", "target": "mu2", "x": 960, "y": 460, "seconds": 1},
+        {"at": 17, "action": "改值", "target": "note", "value": "两木成林，记忆联想"},
+        {"at": 17.5, "action": "高亮", "target": "mu2", "seconds": 2}
+      ],
+      "cues": [
+        [0, 4.5, "一个木字，像一棵树。"],
+        [7, 10, "两个木并排，是什么字？"],
+        [16.5, 20, "两木成林，这是记忆联想。"]
+      ]
+    }
+  ]
+}

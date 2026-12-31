@@ -1,0 +1,39 @@
+{
+  "episode": "D01",
+  "title": "只换算价，通知不变",
+  "audience": "编程初学者",
+  "sources": [
+    "参见 03-设计模式.md D01：把算价提成 price func(int) int，其他流程不动",
+    "200 元订单：九折 180，减十元 190；两种策略各只发一次通知"
+  ],
+  "scenes": [
+    {
+      "id": "d01-order",
+      "title": "订单 → 算价 → 通知",
+      "duration": 20,
+      "nodes": [
+        {"id": "order", "kind": "box", "x": 330, "y": 400, "label": "订单", "value": "200 元"},
+        {"id": "price", "kind": "box", "x": 960, "y": 400, "label": "算价函数", "value": "九折"},
+        {"id": "notify", "kind": "box", "x": 1590, "y": 400, "label": "通知", "value": "待发"},
+        {"id": "code", "kind": "text", "x": 960, "y": 680, "label": "price(200)=?"}
+      ],
+      "events": [
+        {"at": 0, "action": "画出", "targets": ["order", "price", "notify", "code"], "seconds": 1.5},
+        {"at": 2, "action": "移动", "from": "order", "to": "price", "label": "200 元", "seconds": 2},
+        {"at": 4.5, "action": "改值", "target": "code", "value": "price(200)=180"},
+        {"at": 5, "action": "移动", "from": "price", "to": "notify", "label": "180 元", "seconds": 2},
+        {"at": 7.5, "action": "改值", "target": "notify", "value": "已发 1 次"},
+        {"at": 11, "action": "停顿", "seconds": 6},
+        {"at": 17, "action": "改值", "target": "price", "value": "减十元"},
+        {"at": 17, "action": "改值", "target": "code", "value": "200-10=190"},
+        {"at": 17, "action": "改值", "target": "notify", "value": "仍 1 次"},
+        {"at": 17.5, "action": "高亮", "target": "notify", "seconds": 2}
+      ],
+      "cues": [
+        [0, 4, "订单两百元，先算价再通知。"],
+        [8, 11, "换减十元，通知变吗？"],
+        [17, 20, "只换算价，仍通知一次。"]
+      ]
+    }
+  ]
+}
