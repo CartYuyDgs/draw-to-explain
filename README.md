@@ -6,7 +6,7 @@
 
 **示例**：多趣漫画《DNS 为什么不用每次都问？》，约 30 秒，中文旁白与烧录字幕。[观看或下载 MP4](https://raw.githubusercontent.com/CartYuyDgs/draw-to-explain/main/examples/dns.mp4) · [编辑示例分镜](templates/N01.json)
 
-这是一个 Codex skill，也提供独立 CLI。适合计算机原理、网络协议、设计模式、儿童数学和说文解字等知识讲解；不是剧情角色动画工具，渲染不需要 Blender。
+这是一个 Codex skill，也提供独立 CLI。适合知识讲解；不是剧情角色动画工具，渲染不需要 Blender。
 
 ## 安装
 
